@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Net Proceeds Estimate · Vale Group Estates</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg: #14110D;
+  --bg-panel: #1C1712;
+  --bg-panel-2: #201A14;
+  --gold: #B8925A;
+  --gold-bright: #E3C381;
+  --gold-dim: rgba(200,166,105,0.28);
+  --cream: #F3EEE3;
+  --muted: #9C9182;
+  --muted-2: #6E6558;
+  --clay: #B07A5E;
+  --rule: rgba(200,170,110,0.16);
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(184,146,90,0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 100%, rgba(184,146,90,0.06), transparent 60%),
+    var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  padding: clamp(16px, 3vw, 40px);
+}
+
+.wrap{
+  max-width: 1180px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise 0.7s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes rise{ to{ opacity:1; transform:none; } }
+
+/* ---------- HEADER ---------- */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 14px;
+}
+.mark{
+  width: 46px; height:46px;
+  border-radius:50%;
+  border:1px solid var(--gold-dim);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:16px;
+  color: var(--gold-bright);
+  background: linear-gradient(160deg, rgba(184,146,90,0.14), transparent);
+  letter-spacing: 0.5px;
+  flex-shrink:0;
+}
+.brand-text .name{
+  font-family:'Fraunces', serif;
+  font-size: 19px;
+  font-weight:600;
+  letter-spacing: 0.3px;
+  color: var(--cream);
+}
+.brand-text .tag{
+  font-size: 10.5px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.loc{
+  text-align:right;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.loc strong{ color: var(--gold-bright); font-weight:500; letter-spacing: 1.6px;}
+
+/* ---------- TITLE ---------- */
+.title-row{
+  display:flex; align-items:baseline; justify-content:space-between;
+  margin-bottom: 6px; flex-wrap:wrap; gap:8px;
+}
+h1{
+  font-family:'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(24px, 3.4vw, 32px);
+  margin: 0 0 4px 0;
+  color: var(--cream);
+}
+.subtitle{
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+/* ---------- LETTERHEAD FIELDS ---------- */
+.letterhead{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.field-inline{
+  font-size: 13px;
+  color: var(--muted);
+}
+.field-inline .fl-label{
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  display:block;
+  margin-bottom: 4px;
+}
+.field-inline [contenteditable]{
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold-bright);
+  border-bottom: 1px dashed var(--gold-dim);
+  padding-bottom: 4px;
+  outline:none;
+  min-height: 22px;
+}
+.field-inline [contenteditable]:focus{
+  border-bottom-color: var(--gold-bright);
+}
+
+/* ---------- MAIN GRID ---------- */
+.grid{
+  display:grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+  gap: 22px;
+}
+@media (max-width: 860px){
+  .grid{ grid-template-columns: 1fr; }
+  .letterhead{ grid-template-columns: 1fr; }
+}
+
+.panel{
+  background: linear-gradient(165deg, var(--bg-panel), var(--bg-panel-2));
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 26px 24px;
+}
+.panel-label{
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 20px 0;
+  display:flex; align-items:center; gap:10px;
+}
+.panel-label::after{
+  content:'';
+  height:1px; flex:1;
+  background: var(--rule);
+}
+
+/* ---------- INPUTS ---------- */
+.field{ margin-bottom: 22px; }
+.field:last-child{ margin-bottom: 4px; }
+.field-head{
+  display:flex; justify-content:space-between; align-items:baseline;
+  margin-bottom: 10px;
+}
+.field-head label{
+  font-size: 13.5px;
+  color: var(--cream);
+  font-weight: 500;
+}
+.field-head .val{
+  font-family:'IBM Plex Mono', monospace;
+  font-size: 15px;
+  color: var(--gold-bright);
+  font-weight:500;
+}
+.field-head .val small{
+  color: var(--muted-2);
+  font-family:'Inter';
+  font-size:11px;
+  margin-left:4px;
+}
+
+input[type=range]{
+  -webkit-appearance:none;
+  width:100%;
+  height: 4px;
+  background: var(--rule);
+  border-radius: 3px;
+  outline:none;
+  margin: 0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width: 20px; height:20px;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 70%);
+  box-shadow: 0 0 0 4px rgba(184,146,90,0.14), 0 2px 6px rgba(0,0,0,0.5);
+  cursor:pointer;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+input[type=range]::-moz-range-thumb{
+  width: 20px; height:20px;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 70%);
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor:pointer;
+}
+.range-minmax{
+  display:flex; justify-content:space-between;
+  font-size: 10px; color: var(--muted-2);
+  margin-top: 6px;
+  font-family:'IBM Plex Mono', monospace;
+}
+
+/* ---------- LEDGER ---------- */
+.ledger-card{
+  position:relative;
+  overflow:hidden;
+}
+.watermark{
+  position:absolute;
+  top: 46%; left:50%;
+  transform: translate(-50%,-50%) rotate(-18deg);
+  font-family:'Fraunces', serif;
+  font-size: 15px;
+  letter-spacing: 6px;
+  color: rgba(200,170,110,0.05);
+  text-transform:uppercase;
+  white-space:nowrap;
+  pointer-events:none;
+  font-weight:600;
+}
+.ledger-lines{ position:relative; z-index:1; }
+.lline{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-size: 13.5px;
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--rule);
+  gap: 10px;
+}
+.lline .l-name{ color: var(--muted); }
+.lline .l-amt{
+  font-family:'IBM Plex Mono', monospace;
+  color: var(--cream);
+  white-space:nowrap;
+}
+.lline .l-amt.neg{ color: var(--clay); }
+.lline .l-amt.neg::before{ content:'– '; }
+
+.total-block{
+  margin-top: 22px;
+  padding-top: 20px;
+  position:relative;
+  z-index:1;
+}
+.total-eyebrow{
+  font-size: 10.5px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 8px;
+}
+.total-figure{
+  font-family:'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(38px, 5.4vw, 54px);
+  line-height: 1;
+  color: var(--gold-bright);
+  letter-spacing: -0.5px;
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.08),
+    0 2px 10px rgba(184,146,90,0.20);
+  transition: all 0.15s ease;
+}
+.total-sub{
+  font-size: 11.5px;
+  color: var(--muted-2);
+  margin-top: 8px;
+}
+
+.bar-track{
+  margin-top: 18px;
+  height: 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+  overflow:hidden;
+  border: 1px solid var(--rule);
+}
+.bar-fill{
+  height:100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width 0.25s ease;
+}
+.bar-caption{
+  display:flex; justify-content:space-between;
+  font-size: 10.5px;
+  color: var(--muted-2);
+  margin-top: 7px;
+  font-family:'IBM Plex Mono', monospace;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:10px;
+}
+.disclaimer{
+  font-size: 10.5px;
+  color: var(--muted-2);
+  max-width: 520px;
+  line-height:1.5;
+}
+.stamp{
+  font-family:'Fraunces', serif;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space:nowrap;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .wrap{ animation:none; opacity:1; transform:none; }
+  .bar-fill, .total-figure{ transition:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="mark">VG</div>
+      <div class="brand-text">
+        <div class="name">Vale Group Estates</div>
+        <div class="tag">Luxury Residential</div>
+      </div>
+    </div>
+    <div class="loc">Marcus Vale, Team Leader<br><strong>Scottsdale, Arizona</strong></div>
+  </header>
+
+  <div class="title-row">
+    <h1>Net Proceeds Estimate</h1>
+  </div>
+  <div class="subtitle">Prepared live during the listing appointment — figures update instantly.</div>
+
+  <div class="letterhead">
+    <div class="field-inline">
+      <span class="fl-label">Seller</span>
+      <div contenteditable="true" id="sellerName">Seller Name</div>
+    </div>
+    <div class="field-inline">
+      <span class="fl-label">Property</span>
+      <div contenteditable="true" id="propertyAddr">Property Address</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- INPUT PANEL -->
+    <div class="panel">
+      <p class="panel-label">Adjust the Numbers</p>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="price">Sale Price</label>
+          <div class="val" id="priceVal">$1,400,000</div>
+        </div>
+        <input type="range" id="price" min="200000" max="5000000" step="5000" value="1400000">
+        <div class="range-minmax"><span>$200K</span><span>$5.0M</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="mortgage">Existing Mortgage Balance</label>
+          <div class="val" id="mortgageVal">$650,000</div>
+        </div>
+        <input type="range" id="mortgage" min="0" max="3000000" step="5000" value="650000">
+        <div class="range-minmax"><span>$0</span><span>$3.0M</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="commission">Commission</label>
+          <div class="val" id="commissionVal">6.0%</div>
+        </div>
+        <input type="range" id="commission" min="0" max="8" step="0.1" value="6.0">
+        <div class="range-minmax"><span>0%</span><span>8%</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="closing">Closing Costs (title, escrow, transfer tax)</label>
+          <div class="val" id="closingVal">1.5%</div>
+        </div>
+        <input type="range" id="closing" min="0" max="4" step="0.1" value="1.5">
+        <div class="range-minmax"><span>0%</span><span>4%</span></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="credits">Buyer Credits &amp; Repairs</label>
+          <div class="val" id="creditsVal">$10,000</div>
+        </div>
+        <input type="range" id="credits" min="0" max="150000" step="1000" value="10000">
+        <div class="range-minmax"><span>$0</span><span>$150K</span></div>
+      </div>
+    </div>
+
+    <!-- LEDGER PANEL -->
+    <div class="panel ledger-card">
+      <div class="watermark">CONFIDENTIAL ESTIMATE</div>
+      <p class="panel-label">Settlement Statement</p>
+
+      <div class="ledger-lines">
+        <div class="lline">
+          <span class="l-name">Sale price</span>
+          <span class="l-amt" id="l-price">$1,400,000</span>
+        </div>
+        <div class="lline">
+          <span class="l-name">Mortgage balance</span>
+          <span class="l-amt neg" id="l-mortgage">$650,000</span>
+        </div>
+        <div class="lline">
+          <span class="l-name">Commission (<span id="l-comm-pct">6.0</span>%)</span>
+          <span class="l-amt neg" id="l-commission">$84,000</span>
+        </div>
+        <div class="lline">
+          <span class="l-name">Closing costs (<span id="l-close-pct">1.5</span>%)</span>
+          <span class="l-amt neg" id="l-closing">$21,000</span>
+        </div>
+        <div class="lline">
+          <span class="l-name">Buyer credits</span>
+          <span class="l-amt neg" id="l-credits">$10,000</span>
+        </div>
+      </div>
+
+      <div class="total-block">
+        <div class="total-eyebrow">What the seller walks away with</div>
+        <div class="total-figure" id="netTotal">$635,000</div>
+        <div class="total-sub" id="netSub">45.4% of sale price</div>
+
+        <div class="bar-track">
+          <div class="bar-fill" id="barFill" style="width:45.4%"></div>
+        </div>
+        <div class="bar-caption">
+          <span>Net proceeds</span>
+          <span>Mortgage + commission + costs</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="disclaimer">Illustrative estimate prepared for planning purposes. Final closing figures may vary based on title, prorations, and actual taxes.</div>
+    <div class="stamp">Vale Group · Live Estimate</div>
+  </footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+const fmtPct = n => n.toFixed(1) + '%';
+
+const price = $('price'), mortgage = $('mortgage'), commission = $('commission'),
+      closing = $('closing'), credits = $('credits');
+
+function calc(){
+  const p = parseFloat(price.value);
+  const m = parseFloat(mortgage.value);
+  const cPct = parseFloat(commission.value);
+  const clPct = parseFloat(closing.value);
+  const cr = parseFloat(credits.value);
+
+  const commissionAmt = p * (cPct/100);
+  const closingAmt = p * (clPct/100);
+  const net = p - m - commissionAmt - closingAmt - cr;
+  const netPct = Math.max(0, Math.min(100, (net/p)*100));
+
+  // input readouts
+  $('priceVal').textContent = fmt(p);
+  $('mortgageVal').textContent = fmt(m);
+  $('commissionVal').textContent = fmtPct(cPct);
+  $('closingVal').textContent = fmtPct(clPct);
+  $('creditsVal').textContent = fmt(cr);
+
+  // ledger
+  $('l-price').textContent = fmt(p);
+  $('l-mortgage').textContent = fmt(m);
+  $('l-comm-pct').textContent = cPct.toFixed(1);
+  $('l-commission').textContent = fmt(commissionAmt);
+  $('l-close-pct').textContent = clPct.toFixed(1);
+  $('l-closing').textContent = fmt(closingAmt);
+  $('l-credits').textContent = fmt(cr);
+
+  $('netTotal').textContent = fmt(net);
+  $('netSub').textContent = netPct.toFixed(1) + '% of sale price';
+  $('barFill').style.width = netPct + '%';
+}
+
+[price, mortgage, commission, closing, credits].forEach(el => {
+  el.addEventListener('input', calc);
+});
+
+calc();
+</script>
+
+</body>
+</html>
